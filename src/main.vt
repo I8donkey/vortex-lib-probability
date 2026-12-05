@@ -1,0 +1,95 @@
+import math;
+
+def erf(x) {
+    double sign = 1.0;
+    double ax = x;
+    if (ax < 0.0) {
+        sign = -1.0;
+        ax = -ax;
+    }
+    double t = 1.0 / (1.0 + 0.3275911 * ax);
+    double y = 1.0 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t
+                        - 0.284496736) * t + 0.254829592) * t * math.exp(-ax * ax);
+    return sign * y;
+}
+
+def normal_pdf(x, mu, sigma) {
+    if (sigma <= 0.0) {
+        raise ValueError("Probability: sigma must be positive");
+    }
+    double z = (x - mu) / sigma;
+    return math.exp(-0.5 * z * z) / (sigma * math.sqrt(2.0 * math.pi));
+}
+
+def normal_cdf(x, mu, sigma) {
+    if (sigma <= 0.0) {
+        raise ValueError("Probability: sigma must be positive");
+    }
+    double z = (x - mu) / (sigma * math.sqrt(2.0));
+    return 0.5 * (1.0 + erf(z));
+}
+
+def poisson_pmf(k, lam) {
+    if (lam < 0.0) {
+        raise ValueError("Probability: lambda must be non-negative");
+    }
+    if (k < 0) { return 0.0; }
+    if (lam == 0.0) {
+        if (k == 0) { return 1.0; }
+        return 0.0;
+    }
+    double term = math.exp(-lam);
+    long i = 1;
+    while (i <= k) {
+        term = term * lam / double(i);
+        i = i + 1;
+    }
+    return term;
+}
+
+def poisson_cdf(k, lam) {
+    if (lam < 0.0) {
+        raise ValueError("Probability: lambda must be non-negative");
+    }
+    if (k < 0) { return 0.0; }
+    double s = 0.0;
+    long i = 0;
+    while (i <= k) {
+        s = s + poisson_pmf(i, lam);
+        i = i + 1;
+    }
+    return s;
+}
+
+def exponential_pdf(x, rate) {
+    if (rate <= 0.0) {
+        raise ValueError("Probability: rate must be positive");
+    }
+    if (x < 0.0) { return 0.0; }
+    return rate * math.exp(-rate * x);
+}
+
+def exponential_cdf(x, rate) {
+    if (rate <= 0.0) {
+        raise ValueError("Probability: rate must be positive");
+    }
+    if (x < 0.0) { return 0.0; }
+    return 1.0 - math.exp(-rate * x);
+}
+
+def uniform_pdf(x, a, b) {
+    if (b <= a) {
+        raise ValueError("Probability: uniform requires a < b");
+    }
+    if (x < a || x > b) { return 0.0; }
+    return 1.0 / (b - a);
+}
+
+def uniform_cdf(x, a, b) {
+    if (b <= a) {
+        raise ValueError("Probability: uniform requires a < b");
+    }
+    if (x < a) { return 0.0; }
+    if (x > b) { return 1.0; }
+    return (x - a) / (b - a);
+}

@@ -1,0 +1,7 @@
+import main;
+
+print(main.normal_pdf(0.0, 0.0, 1.0));
+print(main.normal_cdf(1.96, 0.0, 1.0));
+print(main.poisson_pmf(3, 2.5));
+print(main.exponential_cdf(1.0, 2.0));
+print(main.uniform_cdf(0.5, 0.0, 1.0));
